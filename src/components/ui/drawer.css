@@ -1,0 +1,57 @@
+/**
+ * Файл: drawer.css
+ * Стили для компонента Drawer
+ */
+
+.drawer-content {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-height: 90vh;
+  background-color: var(--background);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.3);
+  animation: drawerSlideUp 300ms ease;
+}
+
+@keyframes drawerSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.drawer-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.drawer-description {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.dark .drawer-content {
+  border-color: rgba(255, 255, 255, 0.1);
+}

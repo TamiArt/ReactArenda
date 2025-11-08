@@ -1,0 +1,169 @@
+/**
+ * Файл: tooltip.css
+ * Стили для компонента Tooltip
+ * 
+ * Описание:
+ * Всплывающая подсказка с анимацией и стрелкой.
+ */
+
+/* ==========================================
+   TOOLTIP CONTENT - Содержимое подсказки
+   ========================================== */
+
+.tooltip-content {
+  /* Позиционирование */
+  position: relative;
+  z-index: 50;
+  
+  /* Размеры */
+  width: fit-content;
+  
+  /* Внешний вид */
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  border-radius: 0.375rem; /* 6px */
+  
+  /* Отступы */
+  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
+  
+  /* Типография */
+  font-size: 0.75rem; /* 12px */
+  text-wrap: balance;
+  
+  /* Transform origin для анимаций */
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+.dark .tooltip-content {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+}
+
+/* Анимация появления */
+.tooltip-content[data-state="delayed-open"],
+.tooltip-content[data-state="instant-open"] {
+  animation: tooltipIn 150ms ease;
+}
+
+/* Анимация исчезновения */
+.tooltip-content[data-state="closed"] {
+  animation: tooltipOut 150ms ease;
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tooltipOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Анимации slide в зависимости от стороны */
+.tooltip-content[data-side="bottom"] {
+  animation-name: slideInFromTop;
+}
+
+.tooltip-content[data-side="top"] {
+  animation-name: slideInFromBottom;
+}
+
+.tooltip-content[data-side="left"] {
+  animation-name: slideInFromRight;
+}
+
+.tooltip-content[data-side="right"] {
+  animation-name: slideInFromLeft;
+}
+
+@keyframes slideInFromTop {
+  from { transform: translateY(-0.5rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideInFromBottom {
+  from { transform: translateY(0.5rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideInFromLeft {
+  from { transform: translateX(-0.5rem); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+  from { transform: translateX(0.5rem); }
+  to { transform: translateX(0); }
+}
+
+/* ==========================================
+   TOOLTIP ARROW - Стрелка
+   ========================================== */
+
+.tooltip-arrow {
+  /* Размеры */
+  width: 0.625rem; /* 10px */
+  height: 0.625rem; /* 10px */
+  
+  /* Цвет */
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  fill: #FF8B5A;
+  
+  /* Позиционирование */
+  z-index: 50;
+  
+  /* Поворот на 45° для создания ромба */
+  transform: translateY(calc(-50% - 2px)) rotate(45deg);
+  border-radius: 2px;
+}
+
+.dark .tooltip-arrow {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  fill: #FF8B5A;
+}
+
+/* ==========================================
+   ВАРИАНТЫ (дополнительные классы)
+   ========================================== */
+
+/* Большая подсказка */
+.tooltip-content-lg {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem; /* 14px */
+}
+
+/* Темная подсказка (для светлого фона) */
+.tooltip-content-dark {
+  background-color: rgba(0, 0, 0, 0.9);
+  color: #FFFFFF;
+}
+
+.tooltip-content-dark .tooltip-arrow {
+  background-color: rgba(0, 0, 0, 0.9);
+  fill: rgba(0, 0, 0, 0.9);
+}
+
+/* Светлая подсказка */
+.tooltip-content-light {
+  background-color: #FFFFFF;
+  color: var(--foreground);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip-content-light .tooltip-arrow {
+  background-color: #FFFFFF;
+  fill: #FFFFFF;
+}

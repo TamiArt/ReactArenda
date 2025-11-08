@@ -1,0 +1,36 @@
+/**
+ * Файл: form.css
+ * Стили для компонента Form
+ */
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.form-control {
+  position: relative;
+}
+
+.form-description {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.form-message {
+  font-size: 0.875rem;
+  color: var(--destructive);
+  margin: 0;
+}

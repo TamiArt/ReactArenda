@@ -1,0 +1,55 @@
+/**
+ * Файл: scroll-area.css
+ * Стили для компонента ScrollArea
+ */
+
+.scroll-area {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-area-viewport {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.scroll-area-scrollbar {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.scroll-area-scrollbar[data-orientation="vertical"] {
+  height: 100%;
+  width: 0.625rem;
+  border-left: 1px solid transparent;
+  padding: 1px;
+}
+
+.scroll-area-scrollbar[data-orientation="horizontal"] {
+  height: 0.625rem;
+  flex-direction: column;
+  border-top: 1px solid transparent;
+  padding: 1px;
+}
+
+.scroll-area-thumb {
+  position: relative;
+  flex: 1;
+  border-radius: 9999px;
+  background-color: var(--border);
+}
+
+.scroll-area-thumb:hover {
+  background-color: var(--muted-foreground);
+}
+
+.dark .scroll-area-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark .scroll-area-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}

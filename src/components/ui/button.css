@@ -1,0 +1,268 @@
+/**
+ * Файл: button.css
+ * Стили для компонента Button
+ * 
+ * Описание:
+ * Все стили для кнопки с различными вариантами (variant) и размерами (size).
+ * Используются CSS-переменные из globals.css для цветов темы.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ КНОПКИ
+   ========================================== */
+
+.button {
+  /* Flexbox для центрирования содержимого */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* 8px между иконкой и текстом */
+  
+  /* Текст */
+  white-space: nowrap;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  line-height: 1.25rem;
+  
+  /* Внешний вид */
+  border-radius: 0.375rem; /* 6px */
+  border: 1px solid transparent;
+  
+  /* Анимации */
+  transition: all 0.2s ease;
+  
+  /* Курсор */
+  cursor: pointer;
+  
+  /* Убираем flex-shrink для самой кнопки */
+  flex-shrink: 0;
+  
+  /* Фокус (для доступности) */
+  outline: none;
+}
+
+/* Стили для иконок внутри кнопки */
+.button svg {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.button svg:not([class*='size-']) {
+  width: 1rem; /* 16px */
+  height: 1rem;
+}
+
+/* Состояние фокуса (для клавиатурной навигации) */
+.button:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+/* Тёмная тема для фокуса */
+.dark .button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.3);
+}
+
+/* Состояние ошибки (aria-invalid) */
+.button[aria-invalid="true"] {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.dark .button[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4);
+}
+
+/* Отключенное состояние */
+.button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   ВАРИАНТЫ СТИЛЕЙ (VARIANT)
+   ========================================== */
+
+/* Вариант: default - Основная кнопка с градиентом */
+.button-default {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+}
+
+.button-default:hover:not(:disabled) {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.2);
+}
+
+.button-default:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Вариант: destructive - Опасное действие (красная) */
+.button-destructive {
+  background-color: #EF4444; /* red-500 */
+  color: #FFFFFF;
+}
+
+.button-destructive:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.9);
+}
+
+.button-destructive:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.dark .button-destructive {
+  background-color: rgba(239, 68, 68, 0.6);
+}
+
+.dark .button-destructive:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4);
+}
+
+/* Вариант: outline - Контурная кнопка */
+.button-outline {
+  background-color: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.button-outline:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.dark .button-outline {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--input);
+}
+
+.dark .button-outline:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Вариант: secondary - Вторичная кнопка */
+.button-secondary {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: rgba(200, 90, 60, 0.8);
+}
+
+/* Вариант: ghost - Призрачная кнопка (прозрачная) */
+.button-ghost {
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.button-ghost:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.dark .button-ghost:hover:not(:disabled) {
+  background-color: rgba(255, 212, 184, 0.5);
+}
+
+/* Вариант: link - Кнопка-ссылка */
+.button-link {
+  background-color: transparent;
+  color: #FF8B5A;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0;
+}
+
+.button-link:hover:not(:disabled) {
+  text-decoration: none;
+}
+
+/* ==========================================
+   РАЗМЕРЫ (SIZE)
+   ========================================== */
+
+/* Размер: default - Стандартный */
+.button-default.button-default,
+.button-destructive.button-default,
+.button-outline.button-default,
+.button-secondary.button-default,
+.button-ghost.button-default,
+.button-link.button-default {
+  height: 2.25rem; /* 36px */
+  padding: 0.5rem 1rem; /* py-2 px-4 */
+}
+
+/* Если кнопка содержит SVG, уменьшаем padding */
+.button-default.button-default:has(> svg) {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Размер: sm - Маленький */
+.button-sm {
+  height: 2rem; /* 32px */
+  padding: 0.375rem 0.75rem; /* px-3 */
+  gap: 0.375rem; /* 6px */
+  border-radius: 0.375rem;
+}
+
+.button-sm:has(> svg) {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+/* Размер: lg - Большой */
+.button-lg {
+  height: 2.5rem; /* 40px */
+  padding: 0.5rem 1.5rem; /* px-6 */
+  border-radius: 0.375rem;
+}
+
+.button-lg:has(> svg) {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Размер: icon - Квадратная для иконки */
+.button-icon {
+  width: 2.25rem; /* 36px */
+  height: 2.25rem; /* 36px */
+  padding: 0;
+  border-radius: 0.375rem;
+}
+
+/* ==========================================
+   ДОПОЛНИТЕЛЬНЫЕ СОСТОЯНИЯ
+   ========================================== */
+
+/* Активное состояние (нажатие) */
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Состояние загрузки (если добавлен класс loading) */
+.button.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.button.loading::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

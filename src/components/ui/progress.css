@@ -1,0 +1,29 @@
+/**
+ * Файл: progress.css
+ * Стили для компонента Progress
+ */
+
+.progress {
+  position: relative;
+  height: 0.5rem; /* 8px */
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: rgba(255, 139, 90, 0.2);
+}
+
+.dark .progress {
+  background-color: rgba(255, 139, 90, 0.3);
+}
+
+.progress-indicator {
+  height: 100%;
+  width: 100%;
+  flex: 1;
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  transition: transform 0.3s ease;
+}
+
+.dark .progress-indicator {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+}

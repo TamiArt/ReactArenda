@@ -1,0 +1,121 @@
+/**
+ * Файл: separator.css
+ * Стили для компонента Separator
+ * 
+ * Описание:
+ * Визуальный разделитель контента - тонкая линия горизонтальная или вертикальная.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ SEPARATOR
+   ========================================== */
+
+.separator {
+  /* Фон */
+  background-color: var(--border);
+  
+  /* Поведение */
+  flex-shrink: 0;
+}
+
+.dark .separator {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   HORIZONTAL - Горизонтальный разделитель
+   ========================================== */
+
+.separator-horizontal {
+  /* Размеры */
+  height: 1px;
+  width: 100%;
+}
+
+.separator[data-orientation="horizontal"] {
+  height: 1px;
+  width: 100%;
+}
+
+/* ==========================================
+   VERTICAL - Вертикальный разделитель
+   ========================================== */
+
+.separator-vertical {
+  /* Размеры */
+  height: 100%;
+  width: 1px;
+}
+
+.separator[data-orientation="vertical"] {
+  height: 100%;
+  width: 1px;
+}
+
+/* ==========================================
+   ВАРИАНТЫ (дополнительные классы)
+   ========================================== */
+
+/* Толстый разделитель */
+.separator-thick.separator-horizontal {
+  height: 2px;
+}
+
+.separator-thick.separator-vertical {
+  width: 2px;
+}
+
+/* Градиентный разделитель */
+.separator-gradient.separator-horizontal {
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.separator-gradient.separator-vertical {
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+
+/* Персиковый разделитель */
+.separator-primary {
+  background-color: rgba(255, 139, 90, 0.2);
+}
+
+.dark .separator-primary {
+  background-color: rgba(255, 139, 90, 0.3);
+}
+
+/* Пунктирный разделитель */
+.separator-dashed.separator-horizontal {
+  background-image: linear-gradient(to right, var(--border) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-color: transparent;
+}
+
+.separator-dashed.separator-vertical {
+  background-image: linear-gradient(to bottom, var(--border) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+  background-color: transparent;
+}
+
+/* ==========================================
+   РАЗМЕРЫ (дополнительные классы)
+   ========================================== */
+
+/* С отступами */
+.separator-spaced {
+  margin: 1rem 0;
+}
+
+.separator-spaced.separator-vertical {
+  margin: 0 1rem;
+}
+
+/* Большие отступы */
+.separator-spaced-lg {
+  margin: 2rem 0;
+}
+
+.separator-spaced-lg.separator-vertical {
+  margin: 0 2rem;
+}

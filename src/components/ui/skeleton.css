@@ -1,0 +1,162 @@
+/**
+ * Файл: skeleton.css
+ * Стили для компонента Skeleton
+ * 
+ * Описание:
+ * Пульсирующий плейсхолдер для отображения во время загрузки контента.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ SKELETON
+   ========================================== */
+
+.skeleton {
+  /* Фон */
+  background-color: var(--accent);
+  
+  /* Скругление */
+  border-radius: 0.375rem; /* 6px - rounded-md */
+  
+  /* Анимация пульсации */
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dark .skeleton {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   ANIMATION - Пульсация
+   ========================================== */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================
+   ВАРИАНТЫ (дополнительные классы)
+   ========================================== */
+
+/* Круглый скелетон (для аватаров) */
+.skeleton-circle {
+  border-radius: 50%;
+}
+
+/* Текстовый скелетон (для строк текста) */
+.skeleton-text {
+  height: 1rem; /* 16px */
+  width: 100%;
+}
+
+/* Скелетон кнопки */
+.skeleton-button {
+  height: 2.25rem; /* 36px */
+  width: 6rem; /* 96px */
+  border-radius: 0.375rem;
+}
+
+/* Скелетон карточки */
+.skeleton-card {
+  height: 20rem; /* 320px */
+  width: 100%;
+  border-radius: 0.75rem; /* 12px */
+}
+
+/* ==========================================
+   SHIMMER EFFECT - Эффект блеска (альтернатива)
+   ========================================== */
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* ==========================================
+   РАЗМЕРЫ (предустановленные)
+   ========================================== */
+
+/* Маленькие скелетоны */
+.skeleton-sm {
+  height: 2rem; /* 32px */
+}
+
+/* Средние скелетоны */
+.skeleton-md {
+  height: 4rem; /* 64px */
+}
+
+/* Большие скелетоны */
+.skeleton-lg {
+  height: 8rem; /* 128px */
+}
+
+/* Очень большие скелетоны */
+.skeleton-xl {
+  height: 16rem; /* 256px */
+}
+
+/* ==========================================
+   КОМПОЗИЦИИ - Готовые варианты
+   ========================================== */
+
+/* Скелетон аватара с текстом */
+.skeleton-avatar-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Скелетон списка */
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Скелетон параграфа (несколько строк) */
+.skeleton-paragraph {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeleton-paragraph .skeleton {
+  height: 1rem;
+  width: 100%;
+}
+
+.skeleton-paragraph .skeleton:last-child {
+  width: 80%;
+}

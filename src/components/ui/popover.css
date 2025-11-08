@@ -1,0 +1,75 @@
+/**
+ * Файл: popover.css
+ * Стили для компонента Popover
+ */
+
+.popover-content {
+  position: relative;
+  z-index: 50;
+  width: 18rem; /* 288px */
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  outline: none;
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.dark .popover-content {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+}
+
+.popover-content[data-state="open"] {
+  animation: popoverIn 150ms ease;
+}
+
+.popover-content[data-state="closed"] {
+  animation: popoverOut 150ms ease;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popoverOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.popover-content[data-side="bottom"] { animation-name: slideInFromTop; }
+.popover-content[data-side="top"] { animation-name: slideInFromBottom; }
+.popover-content[data-side="left"] { animation-name: slideInFromRight; }
+.popover-content[data-side="right"] { animation-name: slideInFromLeft; }
+
+@keyframes slideInFromTop {
+  from { transform: translateY(-0.5rem); }
+  to { transform: translateY(0); }
+}
+@keyframes slideInFromBottom {
+  from { transform: translateY(0.5rem); }
+  to { transform: translateY(0); }
+}
+@keyframes slideInFromLeft {
+  from { transform: translateX(-0.5rem); }
+  to { transform: translateX(0); }
+}
+@keyframes slideInFromRight {
+  from { transform: translateX(0.5rem); }
+  to { transform: translateX(0); }
+}

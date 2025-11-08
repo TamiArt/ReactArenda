@@ -1,0 +1,47 @@
+/**
+ * Файл: resizable.css
+ * Стили для компонента Resizable
+ */
+
+.resizable-panel-group {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.resizable-panel {
+  flex: 1;
+  overflow: auto;
+}
+
+.resizable-handle {
+  position: relative;
+  display: flex;
+  width: 1px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--border);
+  cursor: col-resize;
+  transition: background-color 0.2s ease;
+}
+
+.resizable-handle:hover {
+  background-color: var(--primary);
+}
+
+.resizable-handle::after {
+  content: "";
+  position: absolute;
+  width: 0.5rem;
+  height: 2rem;
+  background-color: var(--border);
+  border-radius: 0.25rem;
+}
+
+.dark .resizable-handle {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .resizable-handle:hover {
+  background-color: var(--primary);
+}

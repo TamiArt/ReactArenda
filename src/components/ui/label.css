@@ -1,0 +1,134 @@
+/**
+ * Файл: label.css
+ * Стили для компонента Label
+ * 
+ * Описание:
+ * Текстовая метка для полей ввода и других элементов форм.
+ * Обеспечивает правильную типографику и состояния.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ LABEL
+   ========================================== */
+
+.label {
+  /* Flexbox для выравнивания иконок рядом с текстом */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* 8px между иконкой и текстом */
+  
+  /* Типография */
+  font-size: 0.875rem; /* 14px */
+  line-height: 1;
+  font-weight: 500;
+  color: var(--foreground);
+  
+  /* Запрещаем выделение текста */
+  user-select: none;
+  -webkit-user-select: none;
+  
+  /* Курсор */
+  cursor: pointer;
+}
+
+.dark .label {
+  color: var(--foreground);
+}
+
+/* ==========================================
+   СОСТОЯНИЯ
+   ========================================== */
+
+/* Отключенное состояние (когда родительская группа disabled) */
+.label[data-disabled="true"],
+.group[data-disabled="true"] .label {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Отключенное состояние через peer (соседний элемент) */
+.label:has(+ :disabled),
+:disabled + .label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   ВАРИАНТЫ (дополнительные классы)
+   ========================================== */
+
+/* Обязательное поле - добавляем звездочку */
+.label.required::after {
+  content: " *";
+  color: var(--destructive);
+}
+
+/* Метка с описанием снизу */
+.label-with-description {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+/* Описание под меткой */
+.label-description {
+  font-size: 0.75rem; /* 12px */
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.25;
+}
+
+.dark .label-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   РАЗМЕРЫ (дополнительные классы)
+   ========================================== */
+
+/* Маленькая метка */
+.label-sm {
+  font-size: 0.75rem; /* 12px */
+}
+
+/* Большая метка */
+.label-lg {
+  font-size: 1rem; /* 16px */
+}
+
+/* ==========================================
+   ИНТЕГРАЦИЯ С ФОРМАМИ
+   ========================================== */
+
+/* Метка для чекбокса/радио (выравнивание по верху) */
+.label-checkbox {
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+/* Метка в горизонтальной форме */
+.label-horizontal {
+  min-width: 8rem; /* 128px */
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+/* Hover эффект для улучшения UX */
+.label:hover {
+  color: var(--foreground);
+}
+
+/* Focus для связанного поля */
+.label:has(+ :focus) {
+  color: var(--primary);
+}
+
+/* Подсветка при фокусе на связанном поле */
+:focus + .label {
+  color: var(--primary);
+}

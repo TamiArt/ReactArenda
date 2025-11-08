@@ -1,0 +1,151 @@
+/**
+ * Файл: context-menu.css
+ * Стили для компонента ContextMenu
+ * Использует те же стили что и DropdownMenu
+ */
+
+.context-menu-content {
+  position: relative;
+  z-index: 50;
+  min-width: 8rem;
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.15);
+  padding: 0.25rem;
+  overflow: hidden;
+  animation: contextMenuIn 150ms ease;
+}
+
+.dark .context-menu-content {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes contextMenuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.context-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.125rem;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+.context-menu-item:focus,
+.context-menu-item[data-highlighted] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.context-menu-item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.context-menu-checkbox-item,
+.context-menu-radio-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem 0.375rem 2rem;
+  font-size: 0.875rem;
+  border-radius: 0.125rem;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+.context-menu-checkbox-item:focus,
+.context-menu-radio-item:focus {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.context-menu-indicator {
+  position: absolute;
+  left: 0.5rem;
+  display: flex;
+  width: 0.875rem;
+  height: 0.875rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.context-menu-check-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.context-menu-radio-icon {
+  width: 0.5rem;
+  height: 0.5rem;
+  fill: currentColor;
+}
+
+.context-menu-label {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.context-menu-separator {
+  height: 1px;
+  margin: 0.25rem -0.25rem;
+  background-color: var(--border);
+}
+
+.dark .context-menu-separator {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.context-menu-shortcut {
+  margin-left: auto;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+}
+
+.context-menu-sub-trigger {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.125rem;
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+.context-menu-sub-trigger:focus,
+.context-menu-sub-trigger[data-state="open"] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.context-menu-chevron {
+  margin-left: auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.context-menu-inset {
+  padding-left: 2rem;
+}

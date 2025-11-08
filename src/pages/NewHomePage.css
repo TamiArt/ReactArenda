@@ -1,0 +1,272 @@
+/* ===================================
+   СЕКЦИЯ 1: HERO — АДАПТИВНАЯ ДЛЯ ВСЕХ УСТРОЙСТВ
+   =================================== */
+
+/* ===================================
+   ОБЩИЕ СТИЛИ (ВСЕ УСТРОЙСТВА)
+   =================================== */
+
+/* Основной контейнер Hero секции */
+.hero-section {
+  position: relative;
+  /* min-height: 100vh; */
+  height: 100svh;
+  padding: 1rem;
+  /* overflow: hidden; */
+  background: linear-gradient(135deg, #d8a182 0%, #c57851 50%, #845033 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Темная тема: чёрный фон */
+.dark .hero-section {
+  background: #000000;
+}
+
+/* Контейнер для всего контента */
+.hero-content {
+  max-width: 1280px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  gap: 1rem;
+  /* height: 100%; */
+  justify-content: flex-start;
+}
+
+/* Общий контейнер для логотипа и заголовка */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 10px;
+}
+
+/* Блок логотипа — базовый размер (мобильный) */
+.hero-logo-wrapper {
+  width: 120px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-logo-img {
+  width: 200px;
+  height: auto;
+}
+
+/* Блок заголовка и подзаголовка */
+.hero-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+/* Заголовок */
+.hero-title {
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* Акцент в заголовке */
+.hero-title-accent {
+  background: linear-gradient(135deg, #FFD4B8 0%, #FFB088 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Подзаголовок */
+.hero-subtitle {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.3;
+  z-index: 10;
+}
+
+/* Контейнер формы поиска */
+.search-form-container {
+  width: 100%;
+  max-width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.2);
+  padding: 0.75rem;
+  z-index: 15;
+  margin-top: 0.5rem;
+}
+
+/* Сетка формы — базовая (мобильная) */
+.search-form {
+  display: grid ;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+/* Поле формы */
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Метка поля */
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  text-align: left;
+  color: #6B5B52;
+}
+
+/* Поле ввода */
+.form-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: #FFF4ED;
+  color: #2C2420;
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+}
+
+.form-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 139, 90, 0.3);
+}
+
+/* Выпадающий список */
+.form-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: #FFF4ED;
+  color: #2C2420;
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+}
+
+.form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 139, 90, 0.3);
+}
+
+/* Кнопка поиска — базовый стиль */
+.search-button {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+  font-size: 0.875rem;
+}
+
+.search-button:hover {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+}
+
+/* ===================================
+   АДАПТИВНОСТЬ: МОБИЛЬНЫЕ УСТРОЙСТВА (до 767px)
+   =================================== */
+
+@media (max-width: 767px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+
+  .form-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-button {
+    width: 100%;
+    padding: 0.4rem 2rem;
+    font-size: 1rem;
+  }
+
+  .form-input,
+  .form-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .form-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* ===================================
+   АДАПТИВНОСТЬ: ПЛАНШЕТЫ (от 768px до 1023px)
+   =================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-logo-wrapper {
+    width: 150px;
+  }
+
+  .search-form {
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .form-button-container {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+  }
+
+  .search-button {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ===================================
+   АДАПТИВНОСТЬ: ДЕСКТОПЫ (от 1024px и выше)
+   =================================== */
+
+@media (min-width: 1024px) {
+  .hero-logo-wrapper {
+    width: 200px;
+  }
+
+  /* Здесь можно добавить доп. стили для десктопов, если нужно */
+}
+
+/* ===================================
+   ПРИМЕЧАНИЕ:
+   - Мобильные:         до 767px
+   - Планшеты:          768px – 1023px
+   - Десктопы:          от 1024px
+   =================================== */

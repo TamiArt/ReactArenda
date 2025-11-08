@@ -1,0 +1,200 @@
+/**
+ * Файл: NNSection.css
+ * Описание: Стили для секции о Нижнем Новгороде
+ * Используется в: components/NNSection-new.jsx
+ */
+
+/* Основная секция */
+.nn-section {
+  position: relative;
+  padding: 5rem 0 8rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .nn-section {
+    padding: 8rem 0;
+  }
+}
+
+/* Фоновое изображение */
+.nn-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -20;
+}
+
+.nn-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Оверлей поверх фона */
+.nn-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(255, 139, 90, 0.3) 100%);
+}
+
+.dark .nn-overlay {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(255, 139, 90, 0.4) 100%);
+}
+
+/* Заголовок */
+.nn-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .nn-header {
+    margin-bottom: 5rem;
+  }
+}
+
+.nn-title {
+  font-size: 2.25rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .nn-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nn-title {
+    font-size: 3.75rem;
+  }
+}
+
+.nn-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.625;
+}
+
+@media (min-width: 768px) {
+  .nn-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+/* Сетка карточек */
+.nn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .nn-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nn-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Карточка особенности */
+.nn-card {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.nn-card:hover {
+  background-color: #FFFFFF;
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.3);
+  transform: translateY(-0.5rem);
+  border-color: rgba(255, 139, 90, 0.4);
+}
+
+.dark .nn-card {
+  background-color: rgba(15, 15, 15, 0.95);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .nn-card:hover {
+  background-color: rgba(15, 15, 15, 1);
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.4);
+}
+
+/* Контейнер иконки */
+.nn-icon-wrapper {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+}
+
+/* Цветовые градиенты для иконок */
+.nn-feature-color-1 {
+  background: linear-gradient(135deg, #FF8B5A 0%, #C85A3C 100%);
+}
+
+.nn-feature-color-2 {
+  background: linear-gradient(135deg, #C85A3C 0%, #FFD4B8 100%);
+}
+
+.nn-feature-color-3 {
+  background: linear-gradient(135deg, #FFD4B8 0%, #FF8B5A 100%);
+}
+
+.nn-feature-color-4 {
+  background: linear-gradient(135deg, rgba(255, 139, 90, 0.8) 0%, rgba(200, 90, 60, 0.8) 100%);
+}
+
+/* Иконка */
+.nn-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #FFFFFF;
+}
+
+/* Заголовок карточки */
+.nn-card-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #2C2420;
+}
+
+.dark .nn-card-title {
+  color: #FFFFFF;
+}
+
+/* Описание карточки */
+.nn-card-description {
+  color: #6B5B52;
+  line-height: 1.625;
+  font-size: 0.9375rem;
+}
+
+.dark .nn-card-description {
+  color: #A1A1A1;
+}

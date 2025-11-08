@@ -1,0 +1,180 @@
+/**
+ * Файл: card.css
+ * Стили для компонента Card и всех его подкомпонентов
+ * 
+ * Описание:
+ * Универсальный контейнер-карточка с гибкой структурой.
+ * Используется для группировки связанного контента.
+ */
+
+/* ==========================================
+   ОСНОВНОЙ КОНТЕЙНЕР CARD
+   ========================================== */
+
+.card {
+  /* Фон и цвет текста */
+  background-color: var(--card);
+  color: var(--card-foreground);
+  
+  /* Flexbox для вертикальной структуры */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* 24px между секциями */
+  
+  /* Внешний вид */
+  border-radius: 0.75rem; /* 12px - rounded-xl */
+  border: 1px solid var(--border);
+  
+  /* Тени и переходы обычно добавляются через className в конкретных использованиях */
+}
+
+.dark .card {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   CARD HEADER - Шапка карточки
+   ========================================== */
+
+.card-header {
+  /* Container query для адаптивности */
+  container-type: inline-size;
+  container-name: card-header;
+  
+  /* Grid для размещения заголовка и действий */
+  display: grid;
+  grid-auto-rows: min-content;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 0.375rem; /* 6px между заголовком и описанием */
+  
+  /* Отступы */
+  padding: 1.5rem 1.5rem 0; /* px-6 pt-6 */
+}
+
+/* Если есть CardAction, создаем 2 колонки */
+.card-header:has([data-slot="card-action"]) {
+  grid-template-columns: 1fr auto;
+}
+
+/* Если карточка имеет нижнюю границу (класс border-b), добавляем нижний отступ */
+.card.border-b .card-header {
+  padding-bottom: 1.5rem;
+}
+
+/* ==========================================
+   CARD TITLE - Заголовок
+   ========================================== */
+
+.card-title {
+  /* Типография */
+  line-height: 1;
+  margin: 0;
+  
+  /* Размер шрифта наследуется от родителя или globals.css */
+}
+
+/* ==========================================
+   CARD DESCRIPTION - Описание
+   ========================================== */
+
+.card-description {
+  /* Цвет текста */
+  color: var(--muted-foreground);
+  
+  /* Отступы */
+  margin: 0;
+  
+  /* Типография наследуется */
+}
+
+.dark .card-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   CARD ACTION - Действия в шапке
+   ========================================== */
+
+.card-action {
+  /* Позиционирование в grid */
+  grid-column-start: 2;
+  grid-row: 1 / span 2; /* Занимает обе строки */
+  
+  /* Выравнивание */
+  align-self: start;
+  justify-self: end;
+}
+
+/* ==========================================
+   CARD CONTENT - Основной контент
+   ========================================== */
+
+.card-content {
+  /* Отступы */
+  padding: 0 1.5rem; /* px-6 */
+}
+
+/* Если это последний элемент в карточке, добавляем нижний отступ */
+.card-content:last-child {
+  padding-bottom: 1.5rem;
+}
+
+/* ==========================================
+   CARD FOOTER - Подвал
+   ========================================== */
+
+.card-footer {
+  /* Flexbox для горизонтального размещения */
+  display: flex;
+  align-items: center;
+  
+  /* Отступы */
+  padding: 0 1.5rem 1.5rem; /* px-6 pb-6 */
+}
+
+/* Если карточка имеет верхнюю границу (класс border-t), добавляем верхний отступ */
+.card.border-t .card-footer {
+  padding-top: 1.5rem;
+}
+
+/* ==========================================
+   ДОПОЛНИТЕЛЬНЫЕ КЛАССЫ
+   ========================================== */
+
+/* Класс для добавления границы между header и content */
+.card.border-b .card-header {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Класс для добавления границы между content и footer */
+.card.border-t .card-footer {
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ
+   ========================================== */
+
+/* Для мобильных устройств можно уменьшить отступы */
+@media (max-width: 640px) {
+  .card {
+    gap: 1rem; /* 16px */
+  }
+  
+  .card-header,
+  .card-content,
+  .card-footer {
+    padding-left: 1rem; /* 16px */
+    padding-right: 1rem; /* 16px */
+  }
+  
+  .card-header {
+    padding-top: 1rem;
+  }
+  
+  .card-content:last-child,
+  .card-footer {
+    padding-bottom: 1rem;
+  }
+}

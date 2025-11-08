@@ -1,0 +1,237 @@
+/**
+ * Файл: NewCatalogPage.css
+ * Описание: Стили для страницы каталога квартир
+ * Используется в: pages/NewCatalogPage-new.jsx
+ */
+
+/* Основной контейнер страницы */
+.catalog-page {
+  min-height: calc(100vh - 80px);
+  background-color: var(--background);
+}
+
+/* Заголовок */
+.catalog-header {
+  padding: 2rem 0;
+  background: linear-gradient(135deg, rgba(249, 237, 227, 0.3) 0%, rgba(255, 212, 184, 0.2) 100%);
+}
+
+.dark .catalog-header {
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.5) 0%, rgba(26, 26, 26, 0.3) 100%);
+}
+
+.catalog-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.catalog-subtitle {
+  font-size: 1.125rem;
+  color: #6B5B52;
+}
+
+.dark .catalog-subtitle {
+  color: #A1A1A1;
+}
+
+/* Панель управления */
+.catalog-controls {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255, 139, 90, 0.15);
+  background-color: var(--card);
+}
+
+.dark .catalog-controls {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.catalog-controls .container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .catalog-controls .container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Действия */
+.catalog-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.catalog-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background-color: var(--muted);
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+}
+
+.catalog-action-btn:hover {
+  background-color: rgba(255, 139, 90, 0.1);
+  border-color: rgba(255, 139, 90, 0.4);
+  color: #FF8B5A;
+}
+
+.dark .catalog-action-btn {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .catalog-action-btn:hover {
+  background-color: rgba(255, 139, 90, 0.2);
+}
+
+.catalog-action-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Переключатель вида */
+.catalog-view-toggle {
+  display: flex;
+  gap: 0.25rem;
+  background-color: var(--muted);
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+}
+
+.dark .catalog-view-toggle {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.catalog-view-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  color: #6B5B52;
+}
+
+.dark .catalog-view-btn {
+  color: #A1A1A1;
+}
+
+.catalog-view-btn:hover {
+  color: #FF8B5A;
+}
+
+.catalog-view-btn-active {
+  background-color: #FFFFFF;
+  color: #FF8B5A;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dark .catalog-view-btn-active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.catalog-view-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Основной контент */
+.catalog-content {
+  padding: 2rem 0;
+}
+
+/* Сетка квартир */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Контейнер карты */
+.catalog-map-container {
+  height: calc(100vh - 300px);
+  min-height: 500px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+}
+
+/* Пустое состояние */
+.catalog-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.catalog-empty-icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  color: #6B5B52;
+}
+
+.dark .catalog-empty-icon {
+  color: #A1A1A1;
+}
+
+.catalog-empty-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.catalog-empty-text {
+  font-size: 1rem;
+  color: #6B5B52;
+  margin-bottom: 1.5rem;
+}
+
+.dark .catalog-empty-text {
+  color: #A1A1A1;
+}
+
+.catalog-empty-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+}
+
+.catalog-empty-btn:hover {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+}
+
+/* Панель фильтров */
+.catalog-filters-sheet {
+  width: 100%;
+  max-width: 400px;
+}

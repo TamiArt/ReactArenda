@@ -1,0 +1,359 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* 
+   * Цветовая палитра 2025 года - Pantone Inspired
+   * Основная концепция: уютные теплые тона с акцентом на персиковый и терракотовый
+   * Вдохновлено: Pantone Peach Fuzz, природные теплые оттенки, река Волга
+   * Подходит для туризма, отдыха, деловых поездок в Нижний Новгород
+   */
+  
+  /* Основные цвета фона и текста */
+  --background: #FFF9F5;           /* Теплый сливочный фон - максимальный уют */
+  --foreground: #2C2420;           /* Теплый темно-коричневый текст - приятная читаемость */
+  
+  /* Цвета карточек и всплывающих элементов */
+  --card: #FFFFFF;                 /* Чистый белый для карточек */
+  --card-foreground: #2C2420;      /* Теплый темный текст на карточках */
+  --popover: #FFFFFF;              /* Белый фон для popover */
+  --popover-foreground: #2C2420;   /* Теплый темный текст в popover */
+  
+  /* Основной акцентный цвет - Pantone Peach Fuzz (адаптированный) */
+  --primary: #FF8B5A;              /* Теплый персиковый - уют, гостеприимство, теплота */
+  --primary-foreground: #FFFFFF;   /* Белый текст на персиковом фоне */
+  
+  /* Дополнительный акцентный цвет - глубокий терракотовый */
+  --secondary: #C85A3C;            /* Терракотовый - энергия, надежность */
+  --secondary-foreground: #FFFFFF; /* Белый текст на терракоте */
+  
+  /* Приглушенные цвета для второстепенных элементов */
+  --muted: #F9EDE3;                /* Очень светлый персиковый бежевый */
+  --muted-foreground: #6B5B52;     /* Теплый серо-коричневый для менее важной информации */
+  
+  /* Акцентные элементы */
+  --accent: #FFD4B8;               /* Мягкий кремовый персиковый для hover эффектов */
+  --accent-foreground: #2C2420;    /* Темный текст на кремовом */
+  
+  /* Цвета для деструктивных действий */
+  --destructive: #D64545;          /* Красный для предупреждений */
+  --destructive-foreground: #FFFFFF; /* Белый текст на красном */
+  
+  /* Границы и разделители */
+  --border: rgba(255, 139, 90, 0.15); /* Полупрозрачный персиковый для границ */
+  
+  /* Поля ввода */
+  --input: transparent;             /* Прозрачная граница у input */
+  --input-background: #FFF4ED;      /* Очень светлый персиковый фон для input */
+  --switch-background: #FFE8D9;     /* Светлый персиковый для переключателей */
+  
+  /* Цвет текста в полях ввода (темный) */
+  --input-foreground: #2C2420;      /* Темный текст для читаемости */
+  
+  /* Веса шрифтов */
+  --font-weight-medium: 500;        /* Средний вес для заголовков */
+  --font-weight-normal: 400;        /* Обычный вес для текста */
+  
+  /* Цвет фокуса (кольцо вокруг элемента при focus) */
+  --ring: #FF8B5A;                  /* Персиковое кольцо фокуса */
+  
+  /* Цвета для графиков и диаграмм */
+  --chart-1: #FF8B5A;               /* Персиковый */
+  --chart-2: #C85A3C;               /* Терракотовый */
+  --chart-3: #FFD4B8;               /* Светло-персиковый */
+  --chart-4: #E8956F;               /* Коралловый */
+  --chart-5: #FFF4ED;               /* Очень светлый персиковый */
+  
+  /* Скругление углов */
+  --radius: 0.75rem;                /* 12px - современное среднее скругление */
+  
+  /* Цвета сайдбара (если используется) */
+  --sidebar: #FFF4ED;
+  --sidebar-foreground: #2C2420;
+  --sidebar-primary: #FF8B5A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F9EDE3;
+  --sidebar-accent-foreground: #2C2420;
+  --sidebar-border: rgba(255, 139, 90, 0.15);
+  --sidebar-ring: #FF8B5A;
+}
+
+/* 
+ * Темная тема 2025 - Современный минималистичный дизайн
+ * Концепция: Глубокий темный фон с яркими теплыми акцентами
+ * Вдохновение: Apple Dark Mode, Material You, iOS темная тема
+ */
+.dark {
+  /* Основные цвета - глубокий черный с легким теплым оттенком */
+  --background: #0A0A0A;           /* Очень темный, почти черный */
+  --foreground: #F5F5F5;           /* Мягкий белый, приятный для глаз */
+  
+  /* Карточки и всплывающие элементы - чуть светлее фона */
+  --card: #151515;                 /* Темно-серый для карточек */
+  --card-foreground: #F5F5F5;      /* Светлый текст на карточках */
+  --popover: #1A1A1A;              /* Темный фон для popover */
+  --popover-foreground: #F5F5F5;   /* Светлый текст в popover */
+  
+  /* Акцентные цвета - яркие персиковые и терракотовые из светлой темы */
+  --primary: #FF8B5A;              /* Персиковый акцент - яркий на темном */
+  --primary-foreground: #0A0A0A;   /* Темный текст на персиковом фоне */
+  
+  --secondary: #C85A3C;            /* Терракотовый акцент */
+  --secondary-foreground: #FFFFFF; /* Белый текст на терракоте */
+  
+  /* Приглушенные элементы */
+  --muted: #1F1F1F;                /* Темный приглушенный фон */
+  --muted-foreground: #A1A1A1;     /* Серый текст для второстепенной информации */
+  
+  /* Акцентные области при hover */
+  --accent: #2A2A2A;               /* Темный фон для hover */
+  --accent-foreground: #FF8B5A;    /* Персиковый текст на темном */
+  
+  /* Деструктивные действия */
+  --destructive: #FF5252;          /* Яркий красный для предупреждений */
+  --destructive-foreground: #FFFFFF; /* Белый текст на красном */
+  
+  /* Границы и разделители - тонкие светлые линии */
+  --border: rgba(255, 255, 255, 0.1); /* Полупрозрачные границы */
+  
+  /* Поля ввода */
+  --input: rgba(255, 255, 255, 0.1);     /* Полупрозрачная граница */
+  --input-background: #1A1A1A;           /* Темный фон для input */
+  --switch-background: #2A2A2A;          /* Темный фон для переключателей */
+  
+  /* Цвет текста в полях ввода (светлый) */
+  --input-foreground: #F5F5F5;           /* Светлый текст для темной темы */
+  
+  /* Фокус */
+  --ring: #FF8B5A;                 /* Персиковое кольцо фокуса */
+  
+  /* Графики - яркие контрастные цвета */
+  --chart-1: #FF8B5A;              /* Персиковый */
+  --chart-2: #C85A3C;              /* Терракотовый */
+  --chart-3: #FFB088;              /* Светло-персиковый */
+  --chart-4: #E8956F;              /* Коралловый */
+  --chart-5: #FFD4B8;              /* Кремовый */
+  
+  /* Сайдбар */
+  --sidebar: #0F0F0F;
+  --sidebar-foreground: #F5F5F5;
+  --sidebar-primary: #FF8B5A;
+  --sidebar-primary-foreground: #0A0A0A;
+  --sidebar-accent: #1F1F1F;
+  --sidebar-accent-foreground: #F5F5F5;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #FF8B5A;
+}
+
+/* Привязка CSS переменных к Tailwind токенам */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-input-foreground: var(--input-foreground);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  
+  /* Вариации скругления углов */
+  --radius-sm: calc(var(--radius) - 4px);  /* Маленькое скругление */
+  --radius-md: calc(var(--radius) - 2px);  /* Среднее скругление */
+  --radius-lg: var(--radius);              /* Большое скругление */
+  --radius-xl: calc(var(--radius) + 4px);  /* Очень большое скругление */
+  
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Базовые стили */
+@layer base {
+  /* Применение цветов границ и outline ко всем элементам */
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Стили для body */
+  body {
+    @apply bg-background text-foreground;
+    /* Улучшение отображения шрифтов */
+    font-feature-settings: 'kern' 1, 'liga' 1;  /* Кернинг и лигатуры */
+    -webkit-font-smoothing: antialiased;        /* Сглаживание на macOS/iOS */
+    -moz-osx-font-smoothing: grayscale;         /* Сглаживание на Firefox macOS */
+    /* Плавный переход при смене темы */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Плавные переходы для интерактивных элементов */
+  button, a {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Плавная анимация с easing */
+  }
+  
+  /* Утилиты для теней с теплыми персиковыми оттенк��ми */
+  .shadow-warm {
+    box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);  /* Мягкая персиковая тень */
+  }
+  
+  .shadow-warm-lg {
+    box-shadow: 0 10px 50px rgba(255, 139, 90, 0.2); /* Большая персиковая тень */
+  }
+  
+  /* Тень для карточек при hover */
+  .shadow-card-hover {
+    box-shadow: 0 12px 40px rgba(255, 139, 90, 0.2);
+  }
+  
+  /* Анимация плавного появления */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  /* Градиентный текст для заголовков */
+  .text-gradient {
+    background: linear-gradient(135deg, #FF8B5A 0%, #C85A3C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Градиентный текст для темного фона */
+  .text-gradient-light {
+    background: linear-gradient(135deg, #FFD4B8 0%, #FFB088 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Специальная тень для темной темы */
+  .dark .shadow-warm {
+    box-shadow: 0 4px 24px rgba(255, 139, 90, 0.25);
+  }
+  
+  .dark .shadow-warm-lg {
+    box-shadow: 0 10px 50px rgba(255, 139, 90, 0.3);
+  }
+  
+  .dark .shadow-card-hover {
+    box-shadow: 0 12px 40px rgba(255, 139, 90, 0.3);
+  }
+}
+
+/**
+ * Базовая типографика
+ * Применяется только к элементам, которые не имеют Tailwind классов для текста
+ * Это позволяет использовать семантичные HTML теги с автоматическим стилем
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    /* Заголовок первого уровня */
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Заголовок второго уровня */
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Заголовок третьего уровня */
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Заголовок четвертого уровня */
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Параграфы */
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    /* Метки для форм */
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Кнопки */
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    /* Поля ввода */
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Установка базового размера шрифта */
+html {
+  font-size: var(--font-size);
+}
+
+/* Класс для визуального скрытия, но сохранения доступности для screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

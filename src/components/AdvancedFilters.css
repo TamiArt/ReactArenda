@@ -1,0 +1,200 @@
+/**
+ * Файл: AdvancedFilters.css
+ * Описание: Стили для расширенных фильтров
+ * 
+ * Назначение:
+ * Стилизация блока расширенных фильтров, используемого в боковой панели каталога.
+ * Включает: поля ввода, чипсы (бейджи), слайдер диапазона, кнопки действий.
+ * 
+ * Особенности:
+ * - Поддержка светлой и тёмной темы (.dark)
+ * - Адаптивность для мобильных и десктопов
+ * - Все элементы помещаются в границы контейнеров
+ */
+
+.advanced-filters {
+  /* Вертикальное расположение секций фильтров */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Пространство между секциями */
+  padding: 1rem 0; /* Внутренние отступы сверху и снизу */
+  /* Гарантирует, что контент не сжимается слишком сильно */
+  min-width: 100%;
+}
+
+.filter-section {
+  /* Контейнер для одной секции фильтра (например, "Цена за сутки") */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* Отступ между заголовком и содержимым */
+  overflow: visible; /* Гарантирует, что содержимое не обрезается */
+}
+
+.filter-label {
+  /* Заголовок секции фильтра (например, "Цена за сутки (₽)") */
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* 
+  Контейнер для двух полей ввода цены ("От" и "До").
+  Использует flex для горизонтального расположения.
+*/
+.filter-price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Пространство между полями и разделителем */
+  box-sizing: border-box;
+  /*width: 100%;  Занимает всю ширину родительской секции */
+  white-space: nowrap; /* 👈 Не переносим поля на новую строку */
+}
+
+/* 
+  Общий стиль для всех полей ввода в фильтрах.
+  Используется, например, для поиска по району.
+*/
+.filter-input {
+  flex: 1; /* Растягивается на всё доступное пространство */
+  padding: 0.5rem 0.75rem;
+  background-color: var(--input-background);
+  color: var(--input-foreground);
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 0.875rem;
+  /* 
+    Ключевое свойство: включает padding и border в общую ширину.
+    Без этого элемент может вылезать за границы контейнера.
+  */
+  box-sizing: border-box;
+}
+
+.filter-input:focus {
+  border-color: #FF8B5A;
+  box-shadow: 0 0 0 2px rgba(255, 139, 90, 0.1);
+}
+
+/* Стили для темной темы */
+.dark .filter-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 
+  Специальный стиль для полей ввода цены ("От" и "До").
+  Гарантирует, что оба поля имеют одинаковую ширину и не вылезают за границы.
+*/
+.filter-price-input {
+  width: 100%; /* Занимает всё пространство внутри flex-ячейки */
+  min-width: 100px; /* Минимальная ширина — чтобы не сжималось слишком сильно */
+  max-width: 120px; /* Максимальная ширина — чтобы два поля помещались в строку */
+  box-sizing: border-box; /* Включает padding и border в расчёт ширины */
+  padding: 0.5rem 0.75rem;
+  background-color: var(--input-background);
+  color: var(--input-foreground);
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.5rem;
+  outline: none;
+  font-size: 0.875rem;
+  text-align: center; /* Числа выглядят аккуратнее по центру */
+}
+
+/* Стили для темной темы */
+.dark .filter-price-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 
+  Контейнер для "чипсов" (бейджей) — например, количества комнат или районов.
+*/
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap; /* Перенос на новую строку при нехватке места */
+  gap: 0.5rem; /* Пространство между чипсами */
+}
+
+.filter-chip {
+  padding: 0.5rem 1rem;
+  background-color: var(--muted);
+  border: 1px solid rgba(255, 139, 90, 0.2);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+.filter-chip:hover {
+  background-color: rgba(255, 139, 90, 0.1);
+  border-color: #FF8B5A;
+}
+
+.filter-chip-active {
+  background-color: #FF8B5A;
+  color: #FFFFFF;
+  border-color: #FF8B5A;
+}
+
+/* Стили для темной темы */
+.dark .filter-chip {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 
+  Слайдер для выбора диапазона (например, цены).
+  Визуально отображает выбранный диапазон градиентом.
+*/
+.filter-range {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(to right, #FFD4B8, #FF8B5A);
+  outline: none;
+  cursor: pointer;
+}
+
+/* 
+  Контейнер для кнопок "Сбросить" и "Применить".
+*/
+.filter-actions {
+  display: flex;
+  gap: 0.75rem; /* Пространство между кнопками */
+  margin-top: 1rem; /* Отступ сверху от предыдущего контента */
+  padding-bottom: 1rem; /* 👈 Отступ снизу — чтобы кнопки не прилипали к краю панели */
+}
+
+/* 
+  Общий стиль для кнопок в фильтрах.
+*/
+.filter-btn {
+  flex: 1; /* Кнопки делят доступное пространство поровну */
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+/* Стиль для кнопки "Сбросить" */
+.filter-btn-secondary {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.filter-btn-secondary:hover {
+  background-color: rgba(255, 139, 90, 0.1);
+}
+
+/* Стиль для кнопки "Применить" */
+.filter-btn-primary {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+}
+
+.filter-btn-primary:hover {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+}

@@ -1,0 +1,164 @@
+/**
+ * Файл: switch.css
+ * Стили для компонента Switch
+ * 
+ * Описание:
+ * Тумблер-переключатель с анимированным движением ползунка.
+ * Персиковая цветовая схема для включенного состояния.
+ */
+
+/* ==========================================
+   SWITCH ROOT - Основной контейнер
+   ========================================== */
+
+.switch {
+  /* Flexbox для центрирования thumb */
+  display: inline-flex;
+  align-items: center;
+  
+  /* Размеры */
+  height: 1.15rem; /* 18.4px */
+  width: 2rem; /* 32px */
+  flex-shrink: 0;
+  
+  /* Внешний вид */
+  border: 1px solid transparent;
+  border-radius: 9999px; /* Полностью скругленный */
+  
+  /* Анимации */
+  transition: all 0.2s ease;
+  
+  /* Убираем outline */
+  outline: none;
+  
+  /* Курсор */
+  cursor: pointer;
+}
+
+/* Состояние unchecked (выключен) */
+.switch[data-state="unchecked"] {
+  background-color: var(--switch-background, #E5E7EB); /* gray-200 */
+}
+
+.dark .switch[data-state="unchecked"] {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Состояние checked (включен) - персиковый градиент */
+.switch[data-state="checked"] {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+}
+
+/* ==========================================
+   FOCUS - Состояние фокуса
+   ========================================== */
+
+.switch:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+.dark .switch:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.3);
+}
+
+/* ==========================================
+   DISABLED - Отключенное состояние
+   ========================================== */
+
+.switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   THUMB - Ползунок
+   ========================================== */
+
+.switch-thumb {
+  /* Блочный элемент */
+  display: block;
+  pointer-events: none;
+  
+  /* Размеры */
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+  
+  /* Внешний вид */
+  background-color: var(--card); /* Белый */
+  border-radius: 50%; /* Круглый */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  
+  /* Анимация движения */
+  transition: transform 0.2s ease;
+}
+
+/* Позиция в выключенном состоянии */
+.switch[data-state="unchecked"] .switch-thumb {
+  transform: translateX(0);
+}
+
+/* Позиция во включенном состоянии */
+.switch[data-state="checked"] .switch-thumb {
+  transform: translateX(calc(100% - 2px));
+}
+
+/* Темная тема */
+.dark .switch[data-state="unchecked"] .switch-thumb {
+  background-color: var(--card-foreground);
+}
+
+.dark .switch[data-state="checked"] .switch-thumb {
+  background-color: var(--primary-foreground);
+}
+
+/* ==========================================
+   HOVER - Эффект при наведении
+   ========================================== */
+
+.switch:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* ==========================================
+   ACTIVE - Состояние нажатия
+   ========================================== */
+
+.switch:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ==========================================
+   РАЗМЕРЫ (дополнительные классы)
+   ========================================== */
+
+/* Маленький switch */
+.switch-sm {
+  height: 1rem; /* 16px */
+  width: 1.75rem; /* 28px */
+}
+
+.switch-sm .switch-thumb {
+  width: 0.875rem; /* 14px */
+  height: 0.875rem; /* 14px */
+}
+
+/* Большой switch */
+.switch-lg {
+  height: 1.5rem; /* 24px */
+  width: 2.75rem; /* 44px */
+}
+
+.switch-lg .switch-thumb {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+}
+
+/* ==========================================
+   PEER - Стили для связанных элементов
+   ========================================== */
+
+/* Класс peer для связи с другими элементами через CSS */
+.switch.peer {
+  /* Можно использовать для стилизации соседних элементов */
+}

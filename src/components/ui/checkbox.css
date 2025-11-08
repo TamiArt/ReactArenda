@@ -1,0 +1,178 @@
+/**
+ * Файл: checkbox.css
+ * Стили для компонента Checkbox
+ * 
+ * Описание:
+ * Стилизованный чекбокс с галочкой, градиентом и анимациями.
+ * Персиковая цветовая схема, соответствующая дизайну сайта.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ CHECKBOX
+   ========================================== */
+
+.checkbox {
+  /* Размеры */
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+  flex-shrink: 0;
+  
+  /* Внешний вид */
+  background-color: #FFF4ED; /* Светлый персиковый фон */
+  border: 2px solid rgba(255, 139, 90, 0.3); /* Персиковая рамка */
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  
+  /* Анимации */
+  transition: all 0.2s ease;
+  
+  /* Убираем outline */
+  outline: none;
+  
+  /* Курсор */
+  cursor: pointer;
+}
+
+/* Темная тема - тот же светлый фон для контраста */
+.dark .checkbox {
+  background-color: #FFF4ED;
+  border-color: rgba(255, 139, 90, 0.3);
+}
+
+/* ==========================================
+   СОСТОЯНИЕ CHECKED - Отмечен
+   ========================================== */
+
+.checkbox[data-state="checked"] {
+  /* Градиентный фон */
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  border-color: #FF8B5A;
+  
+  /* Цвет галочки */
+  color: #FFFFFF;
+}
+
+.dark .checkbox[data-state="checked"] {
+  color: #FFFFFF;
+}
+
+/* ==========================================
+   СОСТОЯНИЕ INDETERMINATE - Частично отмечен
+   ========================================== */
+
+.checkbox[data-state="indeterminate"] {
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  border-color: #FF8B5A;
+  color: #FFFFFF;
+}
+
+/* ==========================================
+   FOCUS - Состояние фокуса
+   ========================================== */
+
+.checkbox:focus-visible {
+  border-color: #FF8B5A;
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+.dark .checkbox:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+/* ==========================================
+   DISABLED - Отключенное состояние
+   ========================================== */
+
+.checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   INVALID - Состояние ошибки
+   ========================================== */
+
+.checkbox[aria-invalid="true"] {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* ==========================================
+   INDICATOR - Галочка
+   ========================================== */
+
+.checkbox-indicator {
+  /* Центрируем галочку */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Текущий цвет наследуется от родителя */
+  color: currentColor;
+  
+  /* Убираем transition для мгновенного появления */
+  transition: none;
+}
+
+/* Иконка галочки */
+.checkbox-icon {
+  width: 0.875rem; /* 14px */
+  height: 0.875rem; /* 14px */
+}
+
+/* ==========================================
+   HOVER - Эффект при наведении
+   ========================================== */
+
+.checkbox:hover:not(:disabled) {
+  border-color: rgba(255, 139, 90, 0.5);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.checkbox[data-state="checked"]:hover:not(:disabled) {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+}
+
+/* ==========================================
+   ACTIVE - Состояние нажатия
+   ========================================== */
+
+.checkbox:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* ==========================================
+   PEER - Стили для связанных элементов
+   ========================================== */
+
+/* Когда checkbox disabled, связанный label тоже становится disabled */
+.checkbox:disabled + label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   РАЗМЕРЫ (дополнительные классы)
+   ========================================== */
+
+/* Маленький чекбокс */
+.checkbox-sm {
+  width: 0.875rem; /* 14px */
+  height: 0.875rem; /* 14px */
+}
+
+.checkbox-sm .checkbox-icon {
+  width: 0.75rem; /* 12px */
+  height: 0.75rem; /* 12px */
+}
+
+/* Большой чекбокс */
+.checkbox-lg {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+}
+
+.checkbox-lg .checkbox-icon {
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+}

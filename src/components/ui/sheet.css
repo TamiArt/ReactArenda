@@ -1,0 +1,414 @@
+/**
+ * Файл: sheet.css
+ * Стили для компонента Sheet (боковая панель)
+ * 
+ * Описание:
+ * Боковая панель, которая выдвигается с края экрана (слева, справа, сверху, снизу).
+ * Используется для фильтров, меню, дополнительного контента.
+ * 
+ * Особенности:
+ * - Все стили написаны в чистом CSS (без Tailwind).
+ * - Используются стандартные свойства: top, bottom, left, right вместо inset-x/inset-y.
+ * - Анимации появления/исчезновения для всех сторон.
+ * - Поддержка темной темы (.dark).
+ */
+
+/* ==========================================
+   OVERLAY - Затемненный фон за панелью
+   ========================================== */
+
+.sheet-overlay {
+  /* Позиционирование поверх всего */
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 49;
+
+  /* Фон */
+  background-color: rgba(0, 0, 0, 0.5);
+
+  /* Анимации появления/исчезновения */
+  animation-duration: 300ms;
+  animation-timing-function: ease;
+}
+
+/* Анимация появления */
+.sheet-overlay[data-state="open"] {
+  animation-name: fadeIn;
+}
+
+/* Анимация исчезновения */
+.sheet-overlay[data-state="closed"] {
+  animation-name: fadeOut;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   CONTENT - Базовые стили для всех типов панелей
+   ========================================== */
+
+.sheet-content {
+  /* Позиционирование */
+  position: fixed;
+  z-index: 50;
+
+  /* Flexbox для вертикальной структуры */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* 16px между секциями */
+
+  /* Внешний вид */
+  background-color: var(--background);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+
+  /* Анимации */
+  transition: transform 0.3s ease-in-out;
+}
+
+/* При открытии — более медленная анимация */
+.sheet-content[data-state="open"] {
+  transition-duration: 500ms;
+}
+
+/* При закрытии — более быстрая анимация */
+.sheet-content[data-state="closed"] {
+  transition-duration: 300ms;
+}
+
+.dark .sheet-content {
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================
+   CONTENT - Появление справа
+   ========================================== */
+
+.sheet-content-right {
+  /* Позиционирование */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 75%; /* 3/4 ширины на мобильных */
+
+  /* Граница */
+  border-left: 1px solid var(--border);
+
+  /* Анимация: изначально скрыта за правым краем */
+  transform: translateX(100%);
+}
+
+/* На десктопе ограничиваем ширину */
+@media (min-width: 640px) {
+  .sheet-content-right {
+    max-width: 24rem; /* 384px — стандартная ширина боковой панели */
+    transform: translateX(100%); /* Сохраняем скрытое состояние */
+  }
+}
+
+/* Анимации при открытии и закрытии */
+.sheet-content-right[data-state="open"] {
+  animation: slideInFromRight 500ms ease-in-out;
+}
+
+.sheet-content-right[data-state="closed"] {
+  animation: slideOutToRight 300ms ease-in-out;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================
+   CONTENT - Появление слева
+   ========================================== */
+
+/* 
+  Панель, выезжающая слева.
+  Использует transition вместо @keyframes для корректного удержания состояния.
+  При data-state="open" — transform: translateX(0)
+  При любом другом состоянии — transform: translateX(-100%)
+*/
+.sheet-content-left {
+  /* Позиционирование */
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 75%;
+  border-right: 1px solid var(--border);
+
+  /* Добавляем внутренние отступы */
+  padding: 1.5rem; /* 24px — стандартный отступ для UI-панелей */
+  padding-right: 2rem; /* 👈 Дополнительный отступ справа — чтобы скролл не перекрывал контент */
+ 
+
+  overflow-x: auto; /* 👈 Горизонтальный скролл */
+  overflow-y: auto; /* 👈 Вертикальный скролл */
+
+  /* Для мобильных устройств — не забываем про высоту */
+  height: 100vh;
+
+  /* Анимация: плавный переход */
+  transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1); /* приятная "пружинистая" анимация */
+
+  /* Скрываем панель за левым краем */
+  transform: translateX(-100%);
+}
+
+/* На десктопе ограничиваем ширину и сохраняем скрытое состояние */
+@media (min-width: 640px) {
+  .sheet-content-left {
+    max-width: 24rem;
+    transform: translateX(-100%);
+  }
+}
+
+/* Когда панель ОТКРЫТА — сдвигаем в видимую область */
+.sheet-content-left[data-state="open"] {
+  transform: translateX(0);
+}
+/* ==========================================
+   CONTENT - Появление сверху
+   ========================================== */
+
+.sheet-content-top {
+  /* Позиционирование */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+
+  /* Граница */
+  border-bottom: 1px solid var(--border);
+
+  /* Анимация: изначально скрыта над верхним краем */
+  transform: translateY(-100%);
+}
+
+/* Анимации при открытии и закрытии */
+.sheet-content-top[data-state="open"] {
+  animation: slideInFromTop 500ms ease-in-out;
+}
+
+.sheet-content-top[data-state="closed"] {
+  animation: slideOutToTop 300ms ease-in-out;
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutToTop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+/* ==========================================
+   CONTENT - Появление снизу
+   ========================================== */
+
+.sheet-content-bottom {
+  /* Позиционирование */
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+
+  /* Граница */
+  border-top: 1px solid var(--border);
+
+  /* Анимация: изначально скрыта под нижним краем */
+  transform: translateY(100%);
+}
+
+/* Анимации при открытии и закрытии */
+.sheet-content-bottom[data-state="open"] {
+  animation: slideInFromBottom 500ms ease-in-out;
+}
+
+.sheet-content-bottom[data-state="closed"] {
+  animation: slideOutToBottom 300ms ease-in-out;
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutToBottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* ==========================================
+   CLOSE BUTTON - Кнопка закрытия панели
+   ========================================== */
+
+.sheet-close-button {
+  /* Позиционирование в правом верхнем углу */
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  /* Внешний вид */
+  border-radius: 0.125rem;
+  opacity: 0.7;
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+
+  /* Анимации */
+  transition: opacity 0.2s ease;
+
+  /* Фокус */
+  outline: none;
+}
+
+.sheet-close-button:hover {
+  opacity: 1;
+}
+
+/* Фокус для доступности */
+.sheet-close-button:focus {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+/* При открытом sheet */
+.sheet-close-button[data-state="open"] {
+  background-color: var(--secondary);
+}
+
+/* Отключенное состояние */
+.sheet-close-button:disabled {
+  pointer-events: none;
+}
+
+/* Иконка закрытия */
+.sheet-close-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ==========================================
+   HEADER - Шапка панели (заголовок + описание)
+   ========================================== */
+
+.sheet-header {
+  /* Flexbox для вертикального расположения */
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem; /* 6px */
+
+
+}
+
+/* ==========================================
+   FOOTER - Подвал панели (кнопки действий)
+   ========================================== */
+
+.sheet-footer {
+  /* Прижимаем к низу */
+  margin-top: auto;
+
+  /* Flexbox для вертикального расположения */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8px */
+
+
+}
+
+/* ==========================================
+   TITLE - Заголовок панели
+   ========================================== */
+
+.sheet-title {
+  /* Типографика */
+  color: var(--foreground);
+  font-weight: 600;
+  margin: 0 0 0.5rem 0; /* 👈 Отступ снизу */
+}
+
+/* ==========================================
+   DESCRIPTION - Описание панели
+   ========================================== */
+
+.sheet-description {
+  /* Типографика */
+  font-size: 0.875rem; /* 14px */
+  color: var(--muted-foreground);
+  margin: 0 0 1rem 0; /* 👈 Отступ снизу */
+}
+
+.dark .sheet-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   ACCESSIBILITY - Скрытый текст для скринридеров
+   ========================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

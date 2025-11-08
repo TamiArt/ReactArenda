@@ -1,0 +1,156 @@
+/**
+ * Файл: carousel.css
+ * Стили для компонента Carousel
+ */
+
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.carousel-container {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+
+.carousel-horizontal .carousel-container {
+  flex-direction: row;
+}
+
+.carousel-vertical .carousel-container {
+  flex-direction: column;
+}
+
+.carousel-item {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.carousel-content {
+  display: flex;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-button:hover:not(:disabled) {
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-button-prev {
+  left: 1rem;
+}
+
+.carousel-button-next {
+  right: 1rem;
+}
+
+.carousel-button-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--background);
+  border: 1px solid var(--input);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-nav:hover {
+  background-color: var(--accent);
+}
+
+.carousel-nav-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.carousel-dot-active {
+  background-color: white;
+  width: 1.5rem;
+  border-radius: 0.25rem;
+}
+
+.dark .carousel-button {
+  background-color: rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .carousel-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.dark .carousel-dot {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark .carousel-dot:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.dark .carousel-dot-active {
+  background-color: rgba(255, 255, 255, 0.9);
+}

@@ -1,0 +1,281 @@
+/**
+ * Файл: ReviewsSection.css
+ * Описание: Стили для секции отзывов
+ * Используется в: components/ReviewsSection-new.jsx
+ */
+
+/* Основная секция */
+.reviews-section {
+  position: relative;
+  padding: 5rem 0 8rem;
+  background: linear-gradient(to bottom, rgba(255, 212, 184, 0.05) 0%, rgba(249, 237, 227, 0.3) 50%, var(--background) 100%);
+}
+
+.dark .reviews-section {
+  background: linear-gradient(to bottom, rgba(31, 31, 31, 0.05) 0%, rgba(15, 15, 15, 0.3) 50%, var(--background) 100%);
+}
+
+@media (min-width: 768px) {
+  .reviews-section {
+    padding: 8rem 0;
+  }
+}
+
+/* Заголовок */
+.reviews-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .reviews-header {
+    margin-bottom: 5rem;
+  }
+}
+
+.reviews-title {
+  font-size: 2.25rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+  .reviews-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews-title {
+    font-size: 3.75rem;
+  }
+}
+
+.reviews-subtitle {
+  font-size: 1.125rem;
+  color: #6B5B52;
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.625;
+}
+
+@media (min-width: 768px) {
+  .reviews-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+.dark .reviews-subtitle {
+  color: #A1A1A1;
+}
+
+/* Сетка отзывов */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 87.5rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Карточка отзыва */
+.review-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+}
+
+.review-card:hover {
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.2);
+  border-color: rgba(255, 139, 90, 0.4);
+  transform: scale(1.05);
+}
+
+.dark .review-card {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .review-card:hover {
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.3);
+}
+
+/* Иконка кавычек */
+.review-quote-wrapper {
+  margin-bottom: 1rem;
+}
+
+.review-quote {
+  width: 2rem;
+  height: 2rem;
+  color: rgba(255, 139, 90, 0.2);
+}
+
+/* Звездный рейтинг */
+.review-rating {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.review-star {
+  width: 1rem;
+  height: 1rem;
+  color: #C85A3C;
+  fill: currentColor;
+}
+
+/* Текст отзыва */
+.review-text {
+  color: rgba(44, 36, 32, 0.9);
+  margin-bottom: 1.5rem;
+  line-height: 1.625;
+  font-size: 0.9375rem;
+}
+
+.dark .review-text {
+  color: rgba(245, 245, 245, 0.9);
+}
+
+/* Информация об авторе */
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Аватар */
+.review-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.review-avatar-text {
+  letter-spacing: -0.025em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Цветовые градиенты для аватаров */
+.review-avatar-color-1 {
+  background: linear-gradient(135deg, #FF8B5A 0%, #C85A3C 100%);
+}
+
+.review-avatar-color-2 {
+  background: linear-gradient(135deg, #C85A3C 0%, #FFD4B8 100%);
+}
+
+.review-avatar-color-3 {
+  background: linear-gradient(135deg, #FFD4B8 0%, #FF8B5A 100%);
+}
+
+.review-avatar-color-4 {
+  background: linear-gradient(135deg, rgba(255, 139, 90, 0.8) 0%, rgba(200, 90, 60, 0.8) 100%);
+}
+
+.review-avatar-color-5 {
+  background: linear-gradient(135deg, #C85A3C 0%, #FF8B5A 100%);
+}
+
+.review-avatar-color-6 {
+  background: linear-gradient(135deg, #FFD4B8 0%, #C85A3C 100%);
+}
+
+/* Имя автора */
+.review-author-name {
+  letter-spacing: -0.025em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Локация автора */
+.review-author-location {
+  font-size: 0.875rem;
+  color: #6B5B52;
+}
+
+.dark .review-author-location {
+  color: #A1A1A1;
+}
+
+/* CTA (Кнопка "Читать все") */
+.reviews-cta {
+  text-align: center;
+  margin-top: 3.5rem;
+}
+
+.reviews-cta-button {
+  padding: 1rem 2.5rem;
+  background: linear-gradient(to right, #FF8B5A, #C85A3C);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 24px rgba(255, 139, 90, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reviews-cta-button:hover {
+  background: linear-gradient(to right, rgba(255, 139, 90, 0.9), rgba(200, 90, 60, 0.9));
+  box-shadow: 0 10px 50px rgba(255, 139, 90, 0.2);
+}
+
+.reviews-cta-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.reviews-cta-button:hover .reviews-cta-arrow {
+  transform: translateX(0.25rem);
+}
+
+/* Декоративные элементы */
+.reviews-decoration-1 {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 18rem;
+  height: 18rem;
+  background-color: rgba(255, 139, 90, 0.05);
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -10;
+}
+
+.reviews-decoration-2 {
+  position: absolute;
+  bottom: 25%;
+  right: 0;
+  width: 24rem;
+  height: 24rem;
+  background-color: rgba(200, 90, 60, 0.08);
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -10;
+}

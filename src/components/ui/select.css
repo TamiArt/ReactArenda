@@ -1,0 +1,394 @@
+/**
+ * Файл: select.css
+ * Стили для компонента Select (выпадающий список)
+ * 
+ * Описание:
+ * Кастомный выпадающий список с анимациями, состояниями и полной доступностью.
+ * Заменяет нативный <select> более функциональным и стильным решением.
+ */
+
+/* ==========================================
+   SELECT TRIGGER - Кнопка открытия
+   ========================================== */
+
+.select-trigger {
+  /* Flexbox для выравнивания */
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem; /* 8px между текстом и иконкой */
+  
+  /* Внешний вид */
+  border: 1px solid var(--input);
+  border-radius: 0.375rem; /* 6px */
+  background-color: var(--input-background);
+  
+  /* Отступы */
+  padding: 0.5rem 0.75rem; /* py-2 px-3 */
+  
+  /* Типография */
+  font-size: 0.875rem; /* 14px */
+  white-space: nowrap;
+  color: var(--foreground);
+  
+  /* Анимации */
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Убираем outline */
+  outline: none;
+  
+  /* Курсор */
+  cursor: pointer;
+}
+
+/* Темная тема */
+.dark .select-trigger {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark .select-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Размер по умолчанию */
+.select-trigger-default {
+  height: 2.25rem; /* 36px */
+}
+
+/* Маленький размер */
+.select-trigger-sm {
+  height: 2rem; /* 32px */
+}
+
+/* Placeholder (когда ничего не выбрано) */
+.select-trigger[data-placeholder] {
+  color: var(--muted-foreground);
+}
+
+/* Иконка стрелки */
+.select-trigger-icon {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* SVG внутри trigger */
+.select-trigger svg:not([class*='text-']) {
+  color: var(--muted-foreground);
+}
+
+.select-trigger svg {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.select-trigger svg:not([class*='size-']) {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Состояние фокуса */
+.select-trigger:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+.dark .select-trigger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.3);
+}
+
+/* Состояние ошибки */
+.select-trigger[aria-invalid="true"] {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.dark .select-trigger[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4);
+}
+
+/* Отключенное состояние */
+.select-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Стили для SelectValue */
+.select-trigger [data-slot="select-value"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* ==========================================
+   SELECT CONTENT - Выпадающее меню
+   ========================================== */
+
+.select-content {
+  /* Позиционирование */
+  position: relative;
+  z-index: 50;
+  
+  /* Размеры */
+  min-width: 8rem; /* 128px */
+  max-height: var(--radix-select-content-available-height);
+  
+  /* Внешний вид */
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem; /* 6px */
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.15);
+  
+  /* Прокрутка */
+  overflow-x: hidden;
+  overflow-y: auto;
+  
+  /* Transform origin для анимаций */
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+.dark .select-content {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Анимации появления/исчезновения */
+.select-content[data-state="open"] {
+  animation: selectIn 150ms ease;
+}
+
+.select-content[data-state="closed"] {
+  animation: selectOut 150ms ease;
+}
+
+@keyframes selectIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes selectOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Анимации slide в зависимости от стороны появления */
+.select-content[data-side="bottom"] {
+  animation-name: slideInFromTop;
+}
+
+.select-content[data-side="top"] {
+  animation-name: slideInFromBottom;
+}
+
+.select-content[data-side="left"] {
+  animation-name: slideInFromRight;
+}
+
+.select-content[data-side="right"] {
+  animation-name: slideInFromLeft;
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-0.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(0.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-0.5rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(0.5rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Смещение для popper позиционирования */
+.select-content-popper[data-side="bottom"] {
+  transform: translateY(0.25rem);
+}
+
+.select-content-popper[data-side="top"] {
+  transform: translateY(-0.25rem);
+}
+
+.select-content-popper[data-side="left"] {
+  transform: translateX(-0.25rem);
+}
+
+.select-content-popper[data-side="right"] {
+  transform: translateX(0.25rem);
+}
+
+/* ==========================================
+   SELECT VIEWPORT - Область прокрутки
+   ========================================== */
+
+.select-viewport {
+  padding: 0.25rem; /* 4px */
+}
+
+/* Для popper */
+.select-viewport-popper {
+  height: var(--radix-select-trigger-height);
+  width: 100%;
+  min-width: var(--radix-select-trigger-width);
+  scroll-margin: 0.25rem;
+}
+
+/* ==========================================
+   SELECT LABEL - Заголовок группы
+   ========================================== */
+
+.select-label {
+  padding: 0.375rem 0.5rem; /* py-1.5 px-2 */
+  font-size: 0.75rem; /* 12px */
+  color: var(--muted-foreground);
+}
+
+.dark .select-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   SELECT ITEM - Элемент списка
+   ========================================== */
+
+.select-item {
+  /* Позиционирование для индикатора */
+  position: relative;
+  
+  /* Flexbox */
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem; /* 8px */
+  
+  /* Отступы */
+  padding: 0.375rem 2rem 0.375rem 0.5rem; /* py-1.5 pr-8 pl-2 */
+  
+  /* Типография */
+  font-size: 0.875rem; /* 14px */
+  color: var(--foreground);
+  
+  /* Внешний вид */
+  border-radius: 0.125rem; /* 2px */
+  
+  /* Поведение */
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+
+/* SVG внутри item */
+.select-item svg:not([class*='text-']) {
+  color: var(--muted-foreground);
+}
+
+.select-item svg {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.select-item svg:not([class*='size-']) {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Hover и focus */
+.select-item:focus,
+.select-item[data-highlighted] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Отключенный элемент */
+.select-item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Индикатор выбора (галочка) */
+.select-item-indicator {
+  position: absolute;
+  right: 0.5rem; /* 8px */
+  display: flex;
+  width: 0.875rem; /* 14px */
+  height: 0.875rem; /* 14px */
+  align-items: center;
+  justify-content: center;
+}
+
+.select-check-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ==========================================
+   SELECT SEPARATOR - Разделитель
+   ========================================== */
+
+.select-separator {
+  height: 1px;
+  margin: 0.25rem -0.25rem; /* my-1 -mx-1 */
+  background-color: var(--border);
+  pointer-events: none;
+}
+
+/* ==========================================
+   SCROLL BUTTONS - Кнопки прокрутки
+   ========================================== */
+
+.select-scroll-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0; /* py-1 */
+  cursor: default;
+}
+
+.select-scroll-icon {
+  width: 1rem;
+  height: 1rem;
+}

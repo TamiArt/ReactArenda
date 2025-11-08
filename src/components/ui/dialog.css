@@ -1,0 +1,268 @@
+/**
+ * Файл: dialog.css
+ * Стили для компонента Dialog (модальное окно)
+ * 
+ * Описание:
+ * Модальное диалоговое окно с затемненным фоном, анимациями появления/исчезновения.
+ * Центрируется на экране, блокирует взаимодействие с остальным контентом.
+ */
+
+/* ==========================================
+   OVERLAY - Затемненный фон
+   ========================================== */
+
+.dialog-overlay {
+  /* Позиционирование поверх всего */
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  
+  /* Фон */
+  background-color: rgba(0, 0, 0, 0.5);
+  
+  /* Анимации появления/исчезновения */
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+/* Анимация появления */
+.dialog-overlay[data-state="open"] {
+  animation-name: fadeIn;
+}
+
+/* Анимация исчезновения */
+.dialog-overlay[data-state="closed"] {
+  animation-name: fadeOut;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   CONTENT - Контент модального окна
+   ========================================== */
+
+.dialog-content {
+  /* Позиционирование по центру экрана */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  
+  /* Размеры */
+  width: 100%;
+  max-width: calc(100% - 2rem); /* Отступы по бокам на мобильных */
+  
+  /* Grid для автоматического расположения элементов */
+  display: grid;
+  gap: 1rem; /* 16px между секциями */
+  
+  /* Внешний вид */
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem; /* 8px */
+  padding: 1.5rem; /* 24px */
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+  
+  /* Анимации */
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+/* На десктопе ограничиваем ширину */
+@media (min-width: 640px) {
+  .dialog-content {
+    max-width: 32rem; /* 512px - sm:max-w-lg */
+  }
+}
+
+/* Темная тема */
+.dark .dialog-content {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Анимация появления - плавное масштабирование + fade */
+.dialog-content[data-state="open"] {
+  animation-name: dialogIn;
+}
+
+/* Анимация исчезновения */
+.dialog-content[data-state="closed"] {
+  animation-name: dialogOut;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialogOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+/* ==========================================
+   CLOSE BUTTON - Кнопка закрытия
+   ========================================== */
+
+.dialog-close-button {
+  /* Позиционирование в правом верхнем углу */
+  position: absolute;
+  top: 1rem; /* 16px */
+  right: 1rem; /* 16px */
+  
+  /* Внешний вид */
+  border-radius: 0.125rem; /* 2px - rounded-xs */
+  opacity: 0.7;
+  background: none;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  
+  /* Анимации */
+  transition: opacity 0.2s ease;
+  
+  /* Фокус */
+  outline: none;
+}
+
+.dialog-close-button:hover {
+  opacity: 1;
+}
+
+/* Состояние фокуса (для клавиатурной навигации) */
+.dialog-close-button:focus {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+/* При открытии диалога */
+.dialog-close-button[data-state="open"] {
+  background-color: var(--accent);
+  color: var(--muted-foreground);
+}
+
+/* Отключенное состояние */
+.dialog-close-button:disabled {
+  pointer-events: none;
+}
+
+/* Стили для иконки внутри кнопки */
+.dialog-close-button svg {
+  width: 1rem; /* 16px */
+  height: 1rem;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   HEADER - Шапка модального окна
+   ========================================== */
+
+.dialog-header {
+  /* Flexbox для вертикального расположения */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8px */
+  
+  /* Выравнивание текста */
+  text-align: center;
+}
+
+/* На десктопе выравниваем по левому краю */
+@media (min-width: 640px) {
+  .dialog-header {
+    text-align: left;
+  }
+}
+
+/* ==========================================
+   FOOTER - Подвал модального окна
+   ========================================== */
+
+.dialog-footer {
+  /* Flexbox для горизонтального расположения кнопок */
+  display: flex;
+  flex-direction: column-reverse; /* На мобильных кнопки снизу вверх */
+  gap: 0.5rem; /* 8px */
+}
+
+/* На десктопе кнопки в ряд, выровнены по правому краю */
+@media (min-width: 640px) {
+  .dialog-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================
+   TITLE - Заголовок
+   ========================================== */
+
+.dialog-title {
+  /* Типография */
+  font-size: 1.125rem; /* 18px */
+  line-height: 1;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ==========================================
+   DESCRIPTION - Описание
+   ========================================== */
+
+.dialog-description {
+  /* Типография */
+  font-size: 0.875rem; /* 14px */
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.dark .dialog-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================
+   ACCESSIBILITY - Скрытый текст для screen readers
+   ========================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

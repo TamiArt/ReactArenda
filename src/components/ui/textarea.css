@@ -1,0 +1,172 @@
+/**
+ * Файл: textarea.css
+ * Стили для компонента Textarea
+ * 
+ * Описание:
+ * Многострочное текстовое поле с автоматической высотой и стилизацией.
+ */
+
+/* ==========================================
+   БАЗОВЫЕ СТИЛИ TEXTAREA
+   ========================================== */
+
+.textarea {
+  /* Размеры */
+  display: flex;
+  width: 100%;
+  min-height: 4rem; /* 64px - min-h-16 */
+  
+  /* Внешний вид */
+  border: 1px solid var(--input);
+  border-radius: 0.375rem; /* 6px - rounded-md */
+  background-color: var(--input-background);
+  
+  /* Отступы */
+  padding: 0.5rem 0.75rem; /* py-2 px-3 */
+  
+  /* Типография */
+  font-size: 1rem; /* 16px на мобильных */
+  line-height: 1.5rem;
+  color: var(--foreground);
+  
+  /* Изменение размера */
+  resize: none; /* Отключаем ручное изменение размера */
+  field-sizing: content; /* Автоматическая высота по содержимому (новое CSS свойство) */
+  
+  /* Анимации */
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+  
+  /* Убираем outline */
+  outline: none;
+}
+
+/* На десктопе уменьшаем шрифт */
+@media (min-width: 768px) {
+  .textarea {
+    font-size: 0.875rem; /* 14px */
+  }
+}
+
+/* Темная тема */
+.dark .textarea {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--input);
+}
+
+/* ==========================================
+   PLACEHOLDER - Подсказка
+   ========================================== */
+
+.textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.dark .textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================
+   FOCUS - Состояние фокуса
+   ========================================== */
+
+.textarea:focus,
+.textarea:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.5);
+}
+
+.dark .textarea:focus,
+.dark .textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 139, 90, 0.3);
+}
+
+/* ==========================================
+   DISABLED - Отключенное состояние
+   ========================================== */
+
+.textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   INVALID - Состояние ошибки
+   ========================================== */
+
+.textarea[aria-invalid="true"],
+.textarea:invalid {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.dark .textarea[aria-invalid="true"],
+.dark .textarea:invalid {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4);
+}
+
+/* ==========================================
+   РАЗМЕРЫ (дополнительные классы)
+   ========================================== */
+
+/* Маленький textarea */
+.textarea-sm {
+  min-height: 3rem; /* 48px */
+  font-size: 0.875rem; /* 14px */
+  padding: 0.375rem 0.625rem;
+}
+
+/* Большой textarea */
+.textarea-lg {
+  min-height: 6rem; /* 96px */
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+/* ==========================================
+   ВАРИАНТЫ (дополнительные классы)
+   ========================================== */
+
+/* Textarea с изменяемым размером */
+.textarea-resizable {
+  resize: vertical; /* Разрешаем изменение размера по вертикали */
+}
+
+.textarea-resizable-both {
+  resize: both; /* Разрешаем изменение размера в обоих направлениях */
+}
+
+/* Textarea с фиксированной высотой */
+.textarea-fixed {
+  min-height: auto;
+  overflow-y: auto;
+}
+
+/* ==========================================
+   SCROLLBAR - Кастомный скроллбар
+   ========================================== */
+
+/* Webkit (Chrome, Safari) */
+.textarea::-webkit-scrollbar {
+  width: 0.5rem; /* 8px */
+}
+
+.textarea::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 0.25rem;
+}
+
+.textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 139, 90, 0.3);
+  border-radius: 0.25rem;
+}
+
+.textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 139, 90, 0.5);
+}
+
+/* Firefox */
+.textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 139, 90, 0.3) rgba(0, 0, 0, 0.05);
+}
